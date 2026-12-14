@@ -1,0 +1,14 @@
+
+<odoo>
+    <record id="view_order_form_inherit_seq_discount" model="ir.ui.view">
+        <field name="name">sale.order.form.sequential.discount</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']/form//field[@name='price_unit']" position="after">
+                <field name="seq_discount_input"/>
+                <field name="effective_discount" readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

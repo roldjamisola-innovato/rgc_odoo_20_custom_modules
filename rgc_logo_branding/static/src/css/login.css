@@ -1,0 +1,29 @@
+/*
+ * Apply a subtle background color to the whole page
+ */
+.o_database_list {
+  background-color: #f8f9fa; /* A light grey background */
+}
+
+/*
+ * Style the main login box with a white background, shadow, and rounded corners
+ */
+.o_login_form {
+  background: #ffffff !important;
+  border-radius: 8px !important;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08) !important;
+  /* padding: 35px !important; */
+}
+
+/*
+ * Style the primary "Log in" button
+ */
+.o_login_form .btn-primary {
+  background-color: #5d3a5b !important; /* A deep purple, change to your brand color */
+  border-color: #5d3a5b !important; /* Match the background color */
+}
+
+.o_login_form .btn-primary:hover {
+  background-color: #4a2b49 !important; /* A slightly darker shade for the hover effect */
+  border-color: #4a2b49 !important;
+}

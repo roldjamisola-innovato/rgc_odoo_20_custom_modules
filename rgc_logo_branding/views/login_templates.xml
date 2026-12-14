@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="custom_login_layout" inherit_id="web.login_layout" name="Custom Brand Login">
+        <xpath expr="//img[contains(@t-attf-src, '/web/binary/company_logo')]" position="replace">
+            <div class="text-center">
+                <img src="/rgc_logo_branding/static/src/img/my_brand_logo.png" style="max-height: 100px; width: auto; padding: 15px;" alt="Brand Logo"/>
+            </div>
+        </xpath>
+    </template>
+</odoo>
