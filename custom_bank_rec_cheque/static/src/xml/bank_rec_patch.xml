@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    RGC Custom – Bank Rec Cheque Matching
+    ======================================
+    OWL template extension for the "Match Existing Entries" notebook tab.
+
+    Patch 1 – Check # filter bar
+    ──────────────────────────────
+    Injects a compact "Cheque #" input row directly above the outstanding-AML
+    embedded list.  The input is bound to
+    BankRecKanbanController.chequeFilter (see bank_rec_patch.js).
+    Pressing Enter or clicking Search commits the value; × clears it.
+
+    Patch 2 – Reactive t-key on BankRecViewEmbedder
+    ─────────────────────────────────────────────────
+    Extends the t-key with ``_${this.chequeFilter.applied}`` so that
+    committing a new cheque filter forces a full remount of the embedded list
+    view with the updated narrowed domain.  Clearing the filter remounts
+    with the full domain restored.
+-->
+<templates>
+
+    <t t-name="account_accountant.BankRecRecordNotebookAmls"
+       t-inherit="account_accountant.BankRecRecordNotebookAmls"
+       t-inherit-mode="extension">
+
+        <!-- ── Patch 1: inject the Cheque # filter bar ─────────────────────── -->
+        <xpath expr="//div[hasclass('bank_rec_widget_form_amls_list_anchor')]"
+               position="before">
+            <div class="o_rgc_cheque_filter d-flex align-items-center gap-2
+                        px-3 py-2 border-bottom bg-view">
+
+                <!-- Search icon -->
+                <i class="fa fa-hashtag text-muted"
+                   title="Filter outstanding entries by Cheque Number"/>
+
+                <!-- Text input -->
+                <input
+                    type="text"
+                    class="o_input form-control form-control-sm flex-grow-1"
+                    placeholder="Cheque # – type to isolate matching payment…"
+                    t-att-value="this.chequeFilter.input"
+                    t-on-input="this.onChequeInput"
+                    t-on-keydown="this.onChequeKeyDown"
+                    autocomplete="off"
+                    spellcheck="false"
+                />
+
+                <!-- Active-filter badge -->
+                <span t-if="this.chequeFilter.applied"
+                      class="badge text-bg-primary text-nowrap">
+                    <i class="fa fa-filter me-1"/>
+                    <t t-esc="this.chequeFilter.applied"/>
+                </span>
+
+                <!-- Clear button (only when a filter is active) -->
+                <button t-if="this.chequeFilter.applied"
+                        class="btn btn-sm btn-outline-secondary"
+                        title="Clear cheque filter – restore native matching"
+                        t-on-click="this.onClearChequeFilter">
+                    <i class="fa fa-times"/>
+                </button>
+
+                <!-- Search / Apply button -->
+                <button class="btn btn-sm btn-primary text-nowrap"
+                        t-on-click="this.onApplyChequeFilter">
+                    <i class="fa fa-search me-1"/>Search
+                </button>
+
+            </div>
+        </xpath>
+
+        <!-- ── Patch 2: reactive t-key forces list remount on filter change ─── -->
+        <xpath expr="//BankRecViewEmbedder" position="attributes">
+            <attribute name="t-key">`${data.st_line_id[0]}_${this.chequeFilter.applied}`</attribute>
+        </xpath>
+
+    </t>
+
+</templates>

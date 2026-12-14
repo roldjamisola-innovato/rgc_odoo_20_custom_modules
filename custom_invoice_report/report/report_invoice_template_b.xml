@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_preprinted_b">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang" />
+                <t t-call="custom_invoice_report.report_invoice_document_preprinted_b" t-lang="lang" />
+            </t>
+        </t>
+    </template>
+
+    <template id="report_invoice_document_preprinted_b">
+        <t t-call="web.basic_layout">
+            <div class="page page_b">
+                <style>
+                    .page_b { font-size: 10px; font-family: 'Arial', sans-serif; }
+                    .field-box_b { position: absolute; }
+                    /* Header Fields */
+                    .sold_to_b { top: 135px; left: 95px; }
+                    .reg_name_b { top: 155px; left: 145px; }
+                    .tin_b { top: 175px; left: 80px; }
+                    .address_b { top: 195px; left: 150px; width: 300px; }
+                    .date_b { top: 135px; left: 580px; }
+                    .terms_b { top: 155px; left: 580px; }
+                    .po_num_b { top: 175px; left: 580px; }
+
+                    /* Invoice Lines */
+                    .lines_container_b { position: absolute; top: 235px; left: 55px; width: 88%; }
+                    .lines_table_b { width: 100%; }
+                    .lines_table_b td { padding: 3px 5px; vertical-align: top; }
+                    .col_desc_b { width: 55%; }
+                    .col_qty_b { width: 15%; text-align: center; }
+                    .col_unit_price_b { width: 15%; text-align: right; }
+                    .col_amount_b { width: 15%; text-align: right; }
+
+                    /* Totals Fields */
+                    .left_totals_b { position: absolute; top: 570px; left: 180px; text-align:right;
+                    }
+                    .right_totals_b { position: absolute; top: 510px; left: 680px; text-align:right;
+                    }
+                </style>
+
+                <!-- Set variables for easier calculation -->
+                <!-- <t t-set="amount_due" t-value="o.amount_total - o.x_withholding_tax_amount" /> -->
+                <t t-set="amount_due" t-value="o.amount_total" />
+
+                <!-- Header Fields -->
+                <div class="field-box_b sold_to_b">
+                    <span t-field="o.partner_id.name" />
+                </div>
+                <div class="field-box_b reg_name_b">
+                    <span t-field="o.partner_id.name" />
+                </div>
+                <div class="field-box_b tin_b">
+                    <span t-field="o.partner_id.vat" />
+                </div>
+                <div class="field-box_b address_b"><span t-if="o.partner_id.street"
+                        t-esc="o.partner_id.street" />, <span t-if="o.partner_id.city"
+                        t-esc="o.partner_id.city" /></div>
+                <div class="field-box_b date_b">
+                    <span t-field="o.invoice_date" />
+                </div>
+                <div class="field-box_b terms_b">
+                    <span t-field="o.invoice_payment_term_id.name" />
+                </div>
+                <div class="field-box_b po_num_b">
+                    <span t-field="o.ref" />
+                </div>
+
+                <!-- Invoice Lines Table -->
+                <div class="lines_container_b">
+                    <table class="lines_table_b">
+                        <tbody>
+                            <tr
+                                t-foreach="o.invoice_line_ids.filtered(lambda l: not l.display_type)"
+                                t-as="line">
+                                <td class="col_desc_b">
+                                    <span t-field="line.name" />
+                                </td>
+                                <td class="col_qty_b">
+                                    <span t-field="line.quantity" />
+                                </td>
+                                <td class="col_unit_price_b">
+                                    <span t-esc="'{0:,.2f}'.format(line.price_unit)" />
+                                </td>
+                                <td class="col_amount_b">
+                                    <span t-esc="'{0:,.2f}'.format(line.price_subtotal)" />
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Totals Section -->
+                <div class="left_totals_b">
+                    <div>
+                        <span t-esc="'{0:,.2f}'.format(o.amount_untaxed)" />
+                    </div>
+                    <div style="margin-top:24px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                </div>
+
+                <div class="right_totals_b">
+                    <div>
+                        <span t-esc="'{0:,.2f}'.format(o.amount_total)" />
+                    </div>
+                    <div style="margin-top:3px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                    <div style="margin-top:3px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_untaxed)" />
+                    </div>
+                    <div style="margin-top:22px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                    <div style="margin-top:3px;">
+                        <!-- <span t-esc="'{0:,.2f}'.format(o.x_withholding_tax_amount)" /> -->
+                    </div>
+                    <div style="margin-top:14px; font-weight:bold;">
+                        <span t-esc="'{0:,.2f}'.format(amount_due)" />
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

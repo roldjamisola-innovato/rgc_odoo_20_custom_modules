@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Add 'Sales Invoice No.' column to the standard General Ledger report.
+         The post_init_hook positions it immediately after the 'communication'
+         column by reading and shifting existing sequences at install time. -->
+    <record id="gl_column_sales_invoice_no" model="account.report.column">
+        <field name="report_id" ref="account_reports.general_ledger_report"/>
+        <field name="name">Sales Invoice No.</field>
+        <field name="expression_label">sales_invoice_no</field>
+        <field name="figure_type">string</field>
+        <field name="sequence">9999</field>
+    </record>
+
+</odoo>

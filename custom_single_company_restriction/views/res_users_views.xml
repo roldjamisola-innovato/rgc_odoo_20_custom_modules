@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         Admin user form (Settings ▸ Users) – adds a dedicated page so
+         administrators can toggle the restriction per user.
+         Uses //notebook position="inside" – the same pattern used by core
+         modules (voip, sign) so it works regardless of which notebook
+         variant is active.
+    ──────────────────────────────────────────────────────────────────────── -->
+    <record id="view_users_form_single_company" model="ir.ui.view">
+        <field name="name">res.users.form.single.company.restriction</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Company Restriction"
+                      name="company_restriction_page"
+                      invisible="share">
+                    <group>
+                        <group string="Single Company Restriction">
+                            <field
+                                name="single_company_restriction"
+                                widget="boolean_toggle"
+                                string="Restrict to one company at a time"
+                            />
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────────────
+         User Preferences popup (avatar ▸ Preferences) – lets each user
+         toggle their own restriction.
+         view_users_form_simple_modif has a "preferences_page" page with a
+         named group "preference_contact" at the bottom; we insert after it.
+    ──────────────────────────────────────────────────────────────────────── -->
+    <record id="view_users_simple_form_single_company" model="ir.ui.view">
+        <field name="name">res.users.preferences.single.company.restriction</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form_simple_modif"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='preferences_page']" position="inside">
+                <group name="single_company_group"
+                       string="Company Access"
+                       invisible="share">
+                    <field
+                        name="single_company_restriction"
+                        widget="boolean_toggle"
+                        string="Restrict to one company at a time"
+                    />
+                </group>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

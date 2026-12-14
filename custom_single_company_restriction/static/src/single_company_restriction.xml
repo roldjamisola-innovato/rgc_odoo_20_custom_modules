@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<!--
+    Extend the company-switcher items template:
+    - Hide the "Select All / Deselect All" row for restricted users.
+    - Show a lock notice above the company list when restricted.
+-->
+<t t-name="web.SwitchCompanyMenu.Items"
+   t-inherit="web.SwitchCompanyMenu.Items"
+   t-inherit-mode="extension">
+
+    <!-- Hide the select-all / search bar row for restricted users.
+         Replaces t-att-class so the row is also hidden when restricted. -->
+    <xpath expr="//div[hasclass('d-flex')][hasclass('flex-row')][hasclass('pe-2')][hasclass('mb-2')]"
+           position="attributes">
+        <attribute name="t-att-class">
+            { 'visually-hidden': !state.showFilter || isSingleCompanyRestricted }
+        </attribute>
+    </xpath>
+
+    <!-- Insert lock badge above the company list for restricted users. -->
+    <xpath expr="//div[hasclass('o_switch_company_menu_items')]" position="before">
+        <t t-if="isSingleCompanyRestricted">
+            <div class="px-2 pb-1">
+                <span class="badge text-bg-warning w-100 text-wrap text-start">
+                    <i class="fa fa-lock me-1"/>
+                    Single-company mode: click a company to switch to it.
+                </span>
+            </div>
+        </t>
+    </xpath>
+
+</t>
+
+</templates>

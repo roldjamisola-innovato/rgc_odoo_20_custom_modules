@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_invoice_preprinted_c">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang" />
+                <t t-call="custom_invoice_report.report_invoice_document_preprinted_c" t-lang="lang" />
+            </t>
+        </t>
+    </template>
+
+    <template id="report_invoice_document_preprinted_c">
+        <t t-call="web.basic_layout">
+            <div class="page page_c">
+                <style>
+                    .page_c { font-size: 10px; font-family: 'Arial', sans-serif; }
+                    .field-box_c { position: absolute; }
+                    /* Header Fields */
+                    .sold_to_c { top: 125px; left: 90px; }
+                    .tin_c { top: 145px; left: 80px; }
+                    .address_c { top: 165px; left: 100px; width: 300px; }
+                    .bus_style_c { top: 185px; left: 120px; }
+                    .date_c { top: 125px; left: 580px; }
+                    .terms_c { top: 145px; left: 580px; }
+                    .osca_pwd_c { top: 165px; left: 580px; }
+
+                    /* Invoice Lines */
+                    .lines_container_c { position: absolute; top: 220px; left: 55px; width: 88%; }
+                    .lines_table_c { width: 100%; }
+                    .lines_table_c td { padding: 3px 5px; vertical-align: top; height: 20px; }
+                    .col_qty_c { width: 10%; text-align: center; }
+                    .col_unit_c { width: 15%; text-align: center; }
+                    .col_articles_c { width: 45%; }
+                    .col_uprice_c { width: 15%; text-align: right; }
+                    .col_amount_c { width: 15%; text-align: right; }
+
+                    /* Totals Fields */
+                    .left_totals_c { position: absolute; top: 560px; left: 180px; text-align:right;
+                    width: 150px;}
+                    .right_totals_c { position: absolute; top: 538px; left: 680px; text-align:right;
+                    width: 150px;}
+                </style>
+
+                <!-- Set variables for easier calculation -->
+                <t t-set="amount_net_of_vat" t-value="o.amount_total - o.amount_tax" />
+                <!-- <t t-set="amount_due_pre_vat" t-value="amount_net_of_vat - o.x_sc_pwd_discount"
+                /> -->
+                <t t-set="amount_due_pre_vat" t-value="amount_net_of_vat" />
+                <t t-set="final_amount_due" t-value="amount_due_pre_vat + o.amount_tax" />
+
+                <!-- Header Fields -->
+                <div class="field-box_c sold_to_c">
+                    <span t-field="o.partner_id.name" />
+                </div>
+                <div class="field-box_c tin_c">
+                    <span t-field="o.partner_id.vat" />
+                </div>
+                <div class="field-box_c address_c"><span t-if="o.partner_id.street"
+                        t-esc="o.partner_id.street" />, <span t-if="o.partner_id.city"
+                        t-esc="o.partner_id.city" /></div>
+                <div class="field-box_c bus_style_c">
+                    <span t-field="o.x_customer_business_style" />
+                </div>
+                <div class="field-box_c date_c">
+                    <span t-field="o.invoice_date" />
+                </div>
+                <div class="field-box_c terms_c">
+                    <span t-field="o.invoice_payment_term_id.name" />
+                </div>
+                <div class="field-box_c osca_pwd_c">
+                    <!-- <span t-field="o.x_osca_pwd_id_no" /> -->
+                </div>
+
+                <!-- Invoice Lines Table -->
+                <div class="lines_container_c">
+                    <table class="lines_table_c">
+                        <tr t-foreach="o.invoice_line_ids.filtered(lambda l: not l.display_type)"
+                            t-as="line">
+                            <td class="col_qty_c">
+                                <span t-field="line.quantity" />
+                            </td>
+                            <td class="col_unit_c">
+                                <span t-field="line.product_uom_id.name" />
+                            </td>
+                            <td class="col_articles_c">
+                                <span t-field="line.name" />
+                            </td>
+                            <td class="col_uprice_c">
+                                <span t-esc="'{0:,.2f}'.format(line.price_unit)" />
+                            </td>
+                            <td class="col_amount_c">
+                                <span t-esc="'{0:,.2f}'.format(line.price_subtotal)" />
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+
+                <!-- Totals Section -->
+                <div class="left_totals_c">
+                    <div style="margin-top: 2px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_untaxed)" />
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <span>0.00</span>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <span>0.00</span>
+                    </div>
+                    <div style="margin-top: 25px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                </div>
+
+                <div class="right_totals_c">
+                    <div>
+                        <span t-esc="'{0:,.2f}'.format(o.amount_total)" />
+                    </div>
+                    <div style="margin-top: 3px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                    <div style="margin-top: 3px;">
+                        <span t-esc="'{0:,.2f}'.format(amount_net_of_vat)" />
+                    </div>
+                    <div style="margin-top: 3px;">
+                        <!-- <span t-esc="'{0:,.2f}'.format(o.x_sc_pwd_discount)" /> -->
+                    </div>
+                    <div style="margin-top: 22px;">
+                        <span t-esc="'{0:,.2f}'.format(amount_due_pre_vat)" />
+                    </div>
+                    <div style="margin-top: 3px;">
+                        <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                    </div>
+                    <div style="margin-top: 14px; font-weight:bold;">
+                        <span t-esc="'{0:,.2f}'.format(final_amount_due)" />
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

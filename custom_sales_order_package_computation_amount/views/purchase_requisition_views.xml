@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_purchase_requisition_form_agreement_name" model="ir.ui.view">
+        <field name="name">purchase.requisition.form.agreement.name</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='name']" position="after">
+                <field name="agreement_name" required="1" placeholder="e.g. Mule 25 + 1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_purchase_requisition_form_packaging" model="ir.ui.view">
+        <field name="name">purchase.requisition.form.packaging</field>
+        <field name="model">purchase.requisition</field>
+        <field name="inherit_id" ref="purchase_requisition.view_purchase_requisition_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='line_ids']//list//field[@name='uom_id']" position="attributes">
+                <attribute name="string">UoM</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

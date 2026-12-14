@@ -1,0 +1,30 @@
+# -*- coding: utf-8 -*-
+{
+    "name": "Sales Order Line Subtotal: UoM / Packaging-based",
+    "summary": "Compute SO, PO, and Invoice line subtotals using Odoo 20 unified UoM/packaging.",
+    "version": "20.0.1.1.0",
+    "license": "LGPL-3",
+    "author": "Ariel V. Recto",
+    "website": "",
+    "category": "Sales/Sales",
+    "depends": [
+        "sale",
+        "sale_management",
+        "account",
+        "stock",
+        "purchase",
+        "purchase_stock",
+        "purchase_requisition",
+        "purchase_sequential_discount",
+    ],
+    "data": [
+        "views/sale_order_views.xml",
+        "views/stock_picking_views.xml",
+        "views/account_move_views.xml",
+        "views/purchase_requisition_views.xml",
+        "views/purchase_order_views.xml",
+    ],
+    "post_init_hook": "post_init_hook",
+    "installable": True,
+    "application": False,
+}

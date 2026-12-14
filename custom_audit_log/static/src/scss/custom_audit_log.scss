@@ -1,0 +1,14 @@
+.custom_audit_log_list {
+  .o_field_many2one_avatar,
+  .o_field_many2one_avatar_user {
+    font-weight: 600;
+  }
+
+  .o_data_cell:has(.o_field_text[name="description"]) {
+    white-space: pre-line;
+  }
+
+  .o_field_text[name="description"] {
+    line-height: 1.35;
+  }
+}

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_soa_button" model="ir.ui.view">
+        <field name="name">res.partner.form.soa.button</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet" position="before">
+                <header>
+                    <button name="%(action_open_soa_wizard)d" 
+                            string="Print SOA" 
+                            type="action" 
+                            class="btn-primary"
+                            groups="account.group_account_invoice,account.group_account_user"/>
+                </header>
+            </xpath>
+        </field>
+    </record>
+</odoo>

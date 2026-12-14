@@ -1,0 +1,213 @@
+Scanning: c:\odoo v18\server\odoo\addons
+
+=== compute_tax_totals: 8 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\account\models\account_move.py
+c:\odoo v18\server\odoo\addons\account_external_tax\models\account_move.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order.py
+c:\odoo v18\server\odoo\addons\l10n_cl\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_ke_edi_oscu\models\account_move.py
+c:\odoo v18\server\odoo\addons\purchase\models\purchase_order.py
+c:\odoo v18\server\odoo\addons\sale\models\sale_order.py
+c:\odoo v18\server\odoo\addons\sale_external_tax\models\sale_order.py
+
+--- compute_tax_totals: first line matches (up to 15 files) ---
+c:\odoo v18\server\odoo\addons\account\models\account_move.py:1544:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\account_external_tax\models\account_move.py:10:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order.py:28:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\l10n_cl\models\account_move.py:265:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\l10n_ke_edi_oscu\models\account_move.py:69:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\purchase\models\purchase_order.py:231:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\sale\models\sale_order.py:741:     def _compute_tax_totals(self):
+c:\odoo v18\server\odoo\addons\sale_external_tax\models\sale_order.py:9:     def _compute_tax_totals(self):
+
+=== field_tax_totals: 27 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\account\models\account_move.py
+c:\odoo v18\server\odoo\addons\account\models\account_tax.py
+c:\odoo v18\server\odoo\addons\account\tests\common.py
+c:\odoo v18\server\odoo\addons\account\tests\test_early_payment_discount.py
+c:\odoo v18\server\odoo\addons\account\tests\test_taxes_tax_totals_summary.py
+c:\odoo v18\server\odoo\addons\account_avatax_sale\tests\test_avatax.py
+c:\odoo v18\server\odoo\addons\account_external_tax\models\account_move.py
+c:\odoo v18\server\odoo\addons\account_invoice_extract\models\account_invoice.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+c:\odoo v18\server\odoo\addons\l10n_ar\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_br_avatax\tests\test_br_avatax.py
+c:\odoo v18\server\odoo\addons\l10n_br_test_avatax_sale\tests\test_avatax.py
+c:\odoo v18\server\odoo\addons\l10n_cl\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_hu_edi\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_it_edi\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_it_edi_doi\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_it_edi_doi\models\sale_order.py
+c:\odoo v18\server\odoo\addons\l10n_ke_edi_oscu\models\account_move.py
+c:\odoo v18\server\odoo\addons\l10n_th_reports\models\tax_report_vat.py
+c:\odoo v18\server\odoo\addons\purchase\models\purchase_order.py
+c:\odoo v18\server\odoo\addons\sale\models\account_move.py
+c:\odoo v18\server\odoo\addons\sale\models\sale_order.py
+c:\odoo v18\server\odoo\addons\sale\tests\test_sale_prices.py
+c:\odoo v18\server\odoo\addons\sale_external_tax\models\sale_order.py
+c:\odoo v18\server\odoo\addons\sale_subscription\models\sale_order.py
+c:\odoo v18\server\odoo\addons\stock_account\tests\test_account_move.py
+
+=== field_tax_totals_json: 1 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order.py
+
+=== convert_to_tax_base_line: 1 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+
+--- convert_to_tax_base_line: first line matches (up to 15 files) ---
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py:106:     def _convert_to_tax_base_line_dict(self, **kwargs):
+
+=== get_tax_base_line: 1 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+
+--- get_tax_base_line: first line matches (up to 15 files) ---
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py:117:     def _get_tax_base_line_dict(self, **kwargs):
+
+=== uses_tax_base_line_dict: 2 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\scan_tax_totals_sources.py
+
+=== uses_convert_to_tax_base_line_dict: 2 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\scan_tax_totals_sources.py
+
+=== uses_get_tax_base_line_dict: 2 files (showing up to 50) ===
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\models\sale_order_line.py
+c:\odoo v18\server\odoo\addons\custom_sales_order_package_computation_amount\scan_tax_totals_sources.py
+
+=== snippets: sale.order _compute_tax_totals ===
+
+-- c:\odoo v18\server\odoo\addons\sale\models\sale_order.py around line 741
+   701:         for order in self:
+   702:             order.is_expired = (
+   703:                 order.state in ('draft', 'sent')
+   704:                 and order.validity_date
+   705:                 and order.validity_date < today
+   706:             )
+   707: 
+   708:     @api.depends('company_id', 'fiscal_position_id')
+   709:     def _compute_tax_country_id(self):
+   710:         for record in self:
+   711:             if record.fiscal_position_id.foreign_vat:
+   712:                 record.tax_country_id = record.fiscal_position_id.country_id
+   713:             else:
+   714:                 record.tax_country_id = record.company_id.account_fiscal_country_id
+   715: 
+   716:     @api.depends('order_line.amount_to_invoice')
+   717:     def _compute_amount_to_invoice(self):
+   718:         for order in self:
+   719:             order.amount_to_invoice = sum(order.order_line.mapped('amount_to_invoice'))
+   720: 
+   721:     @api.depends('order_line.amount_invoiced')
+   722:     def _compute_amount_invoiced(self):
+   723:         for order in self:
+   724:             order.amount_invoiced = sum(order.order_line.mapped('amount_invoiced'))
+   725: 
+   726:     @api.depends('company_id', 'partner_id', 'amount_total')
+   727:     def _compute_partner_credit_warning(self):
+   728:         for order in self:
+   729:             order.with_company(order.company_id)
+   730:             order.partner_credit_warning = ''
+   731:             show_warning = order.state in ('draft', 'sent') and \
+   732:                            order.company_id.account_use_credit_limit
+   733:             if show_warning:
+   734:                 order.partner_credit_warning = self.env['account.move']._build_credit_warning_message(
+   735:                     order,
+   736:                     current_amount=(order.amount_total / order.currency_rate),
+   737:                 )
+   738: 
+   739:     @api.depends_context('lang')
+   740:     @api.depends('order_line.price_subtotal', 'currency_id', 'company_id')
+>  741:     def _compute_tax_totals(self):
+   742:         AccountTax = self.env['account.tax']
+   743:         for order in self:
+   744:             order_lines = order.order_line.filtered(lambda x: not x.display_type)
+   745:             base_lines = [line._prepare_base_line_for_taxes_computation() for line in order_lines]
+   746:             AccountTax._add_tax_details_in_base_lines(base_lines, order.company_id)
+   747:             AccountTax._round_base_lines_tax_details(base_lines, order.company_id)
+   748:             order.tax_totals = AccountTax._get_tax_totals_summary(
+   749:                 base_lines=base_lines,
+   750:                 currency=order.currency_id or order.company_id.currency_id,
+   751:                 company=order.company_id,
+   752:             )
+   753: 
+   754:     @api.depends('state')
+   755:     def _compute_type_name(self):
+   756:         for record in self:
+   757:             if record.state in ('draft', 'sent', 'cancel'):
+   758:                 record.type_name = _("Quotation")
+   759:             else:
+   760:                 record.type_name = _("Sales Order")
+   761: 
+   762:     # portal.mixin override
+   763:     def _compute_access_url(self):
+   764:         super()._compute_access_url()
+   765:         for order in self:
+   766:             order.access_url = f'/my/orders/{order.id}'
+   767: 
+   768:     #=== CONSTRAINT METHODS ===#
+   769: 
+   770:     @api.constrains('company_id', 'order_line')
+   771:     def _check_order_line_company_id(self):
+   772:         for order in self:
+   773:             invalid_companies = order.order_line.product_id.company_id.filtered(
+   774:                 lambda c: order.company_id not in c._accessible_branches()
+   775:             )
+   776:             if invalid_companies:
+   777:                 bad_products = order.order_line.product_id.filtered(
+   778:                     lambda p: p.company_id and p.company_id in invalid_companies
+   779:                 )
+   780:                 raise ValidationError(_(
+   781:                     "Your quotation contains products from company %(product_company)s whereas your quotation belongs to company %(quote_company)s. \n Please change the company of your quotation or remove the products from other companies (%(bad_products)s).",
+
+-- c:\odoo v18\server\odoo\addons\sale_external_tax\models\sale_order.py around line 9
+     1: # Part of Odoo. See LICENSE file for full copyright and licensing details.
+     2: from odoo import models
+     3: 
+     4: 
+     5: class SaleOrder(models.Model):
+     6:     _name = 'sale.order'
+     7:     _inherit = ['account.external.tax.mixin', 'sale.order']
+     8: 
+>    9:     def _compute_tax_totals(self):
+    10:         """This overrides the standard values which come from
+    11:         account.tax. The percentage (amount field) on account.tax
+    12:         won't be correct in case of (partial) exemptions. As always we
+    13:         should rely purely on the values the external tax integration
+    14:         returns, not the values Odoo computes. This will create a
+    15:         single tax group using the amount_* fields on the order which
+    16:         come from the external tax integration.
+    17:         """
+    18:         super()._compute_tax_totals()
+    19:         for order in self.filtered('is_tax_computed_externally'):
+    20:             tax_totals = order.tax_totals
+    21:             subtotal = tax_totals['subtotals'][0]
+    22:             tax_totals['same_tax_base'] = True
+    23:             tax_totals['total_amount_currency'] = order.amount_total
+    24:             tax_totals['base_amount_currency'] = order.amount_untaxed
+    25:             tax_totals['tax_amount_currency'] = order.amount_tax
+    26:             tax_totals['subtotals'] = [
+    27:                 {
+    28:                     **subtotal,
+    29:                     'base_amount_currency': tax_totals['base_amount_currency'],
+    30:                     'tax_amount_currency': tax_totals['tax_amount_currency'],
+    31:                     'tax_groups': [],
+    32:                 }
+    33:             ]
+    34:             if subtotal['tax_groups']:
+    35:                 tax_group = subtotal['tax_groups'][0]
+    36:                 tax_totals['subtotals'][0]['tax_groups'].append({
+    37:                     **tax_group,
+    38:                     'base_amount_currency': tax_totals['base_amount_currency'],
+    39:                     'tax_amount_currency': tax_totals['tax_amount_currency'],
+    40:                 })
+    41:             order.tax_totals = tax_totals
+    42: 
+    43:     def _compute_amounts(self):
+    44:         """ This overrides the standard values for orders using external tax calculation. The round_globally option
+    45:         doesn't work when calculating taxes externally hence the tax (amount_tax field) on sale.order won't be
+    46:         correct in case of (partial) exemptions. As always we should rely purely on the values the external tax
+    47:         service returns, not the values Odoo computes.
+    48:         """
+    49:         external_tax_orders = self.filtered('is_tax_computed_externally')

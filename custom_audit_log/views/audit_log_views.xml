@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <record id="view_custom_audit_log_tree" model="ir.ui.view">
+            <field name="name">custom.audit.log.list</field>
+            <field name="model">custom.audit.log</field>
+            <field name="arch" type="xml">
+                <list string="Audit Trail" create="false" edit="false" delete="false" class="custom_audit_log_list">
+                    <field name="event_datetime" string="Date"/>
+                    <field name="user_id" string="Author" widget="many2one_avatar_user"/>
+                    <field name="department_id" string="Department"/>
+                    <field name="record_name" string="Record"/>
+                    <field name="summary" string="Summary"/>
+                    <field name="description" string="Description" widget="text"/>
+
+                    <field name="company_id" optional="hide"/>
+                    <field name="operation" optional="hide"/>
+                    <field name="model" optional="hide"/>
+                    <field name="res_id" optional="hide"/>
+                    <field name="route" optional="hide"/>
+                    <field name="rpc_model" optional="hide"/>
+                    <field name="rpc_method" optional="hide"/>
+                </list>
+            </field>
+        </record>
+
+        <record id="view_custom_audit_log_form" model="ir.ui.view">
+            <field name="name">custom.audit.log.form</field>
+            <field name="model">custom.audit.log</field>
+            <field name="arch" type="xml">
+                <form string="Audit Log" create="false" edit="false" delete="false">
+                    <sheet>
+                        <group>
+                            <group>
+                                <field name="event_datetime"/>
+                                <field name="user_id"/>
+                                <field name="department_id"/>
+                                <field name="company_id"/>
+                            </group>
+                            <group>
+                                <field name="operation"/>
+                                <field name="model"/>
+                                <field name="res_id"/>
+                                <field name="record_name"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Description">
+                                <field name="description" widget="text"/>
+                            </page>
+                            <page string="Context">
+                                <group>
+                                    <field name="route"/>
+                                    <field name="rpc_model"/>
+                                    <field name="rpc_method"/>
+                                </group>
+                            </page>
+                            <page string="Changes">
+                                <group>
+                                    <field name="old_vals" widget="json"/>
+                                    <field name="new_vals" widget="json"/>
+                                </group>
+                            </page>
+                            <page string="Values">
+                                <field name="vals" widget="json"/>
+                            </page>
+                            <page string="Request">
+                                <field name="request" widget="json"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <record id="view_custom_audit_log_search" model="ir.ui.view">
+            <field name="name">custom.audit.log.search</field>
+            <field name="model">custom.audit.log</field>
+            <field name="arch" type="xml">
+                <search string="Audit Logs">
+                    <field name="model"/>
+                    <field name="operation"/>
+                    <field name="user_id"/>
+                    <field name="department_id"/>
+                    <field name="company_id"/>
+                    <field name="res_id"/>
+                    <field name="record_name"/>
+                    <field name="route"/>
+                    <field name="rpc_model"/>
+                    <field name="rpc_method"/>
+                    <filter string="Creates" name="op_create" domain="[('operation','=','create')]"/>
+                    <filter string="Writes" name="op_write" domain="[('operation','=','write')]"/>
+                    <filter string="Deletes" name="op_unlink" domain="[('operation','=','unlink')]"/>
+                    <filter string="Logins" name="op_login" domain="[('operation','=','login')]"/>
+                    <filter string="Messages" name="op_message" domain="[('operation','=','message')]"/>
+                    <filter string="Activities" name="op_activity" domain="[('operation','=','activity')]"/>
+                    <filter string="User Activities" name="user_activities" domain="[('operation','in',['login','message','activity'])]"/>
+                    <filter string="Business Only" name="biz_only" domain="[('model','not like','ir.%')]"/>
+                    <group>
+                        <filter string="Model" name="group_model" context="{'group_by':'model'}"/>
+                        <filter string="Operation" name="group_operation" context="{'group_by':'operation'}"/>
+                        <filter string="User" name="group_user" context="{'group_by':'user_id'}"/>
+                        <filter string="Department" name="group_department" context="{'group_by':'department_id'}"/>
+                        <filter string="Record" name="group_record" context="{'group_by':'record_name'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <record id="action_custom_audit_log" model="ir.actions.act_window">
+            <field name="name">Audit Trail</field>
+            <field name="res_model">custom.audit.log</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_custom_audit_log_search"/>
+            <field name="context">{'search_default_op_write': 0}</field>
+        </record>
+
+        <record id="action_custom_audit_log_user_activity" model="ir.actions.act_window">
+            <field name="name">User Activities</field>
+            <field name="res_model">custom.audit.log</field>
+            <field name="view_mode">list,form</field>
+            <field name="search_view_id" ref="view_custom_audit_log_search"/>
+            <field name="domain">[]</field>
+            <field name="context">{
+                'search_default_user_activities': 1,
+                'search_default_biz_only': 1,
+                'limit': 80,
+            }</field>
+        </record>
+
+        <record id="filter_res_users_without_audits" model="ir.filters">
+            <field name="name">Users Without Audits</field>
+            <field name="model_id">res.users</field>
+            <field name="domain">[('audit_log_ids', '=', False)]</field>
+            <field name="context">{}</field>
+            <field name="sort">[]</field>
+        </record>
+
+        <menuitem id="menu_custom_audit_log_root" name="Audit" sequence="60" groups="base.group_system,custom_audit_log.group_audit_log_reader" web_icon="custom_audit_log,static/description/icon.png"/>
+        <menuitem id="menu_custom_audit_log" name="Audit Logs" parent="menu_custom_audit_log_root" action="action_custom_audit_log" sequence="10" groups="base.group_system,custom_audit_log.group_audit_log_reader"/>
+        <menuitem id="menu_custom_audit_log_user_activity" name="User Activities" parent="menu_custom_audit_log_root" action="action_custom_audit_log_user_activity" sequence="5" groups="base.group_system,custom_audit_log.group_audit_log_reader"/>
+    </data>
+</odoo>

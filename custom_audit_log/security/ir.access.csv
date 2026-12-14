@@ -1,0 +1,4 @@
+id,name,model_id,group_id/id,operation,domain
+access_custom_audit_log_admin,custom.audit.log admin,custom.audit.log,base.group_system,r,
+access_custom_audit_log_reader,custom.audit.log reader,custom.audit.log,custom_audit_log.group_audit_log_reader,r,
+access_custom_audit_log_manager,custom.audit.log manager,custom.audit.log,custom_audit_log.group_audit_log_manager,crud,

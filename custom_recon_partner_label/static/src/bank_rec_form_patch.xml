@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+<!--
+    Patch the Manual Operations tab of the bank reconciliation widget to change
+    the hardcoded "Partner" field label to "Customer / Vendor".
+
+    The label lives in:
+      account_accountant.BankRecRecordNotebookManualOperations
+    at approximately:
+      <label class="o_form_label" t-att-class="{'o_form_label_readonly': readonly}">
+          Partner
+      </label>
+
+    XPath strategy — text-content match, NOT attribute-based:
+      We use normalize-space(text())='Partner' to target the exact label by its
+      visible text rather than by a surrounding div's name attribute. This is
+      resilient to DOM restructuring because:
+        1. It does not depend on parent element attributes (name='partner_id').
+        2. It does not rely on the label's own class attribute.
+        3. It matches exactly one node — the single label whose trimmed text is
+           "Partner" — and replaces only that node.
+
+    NOTE: BankRecRecordNotebookTransactionDetails does NOT contain a partner
+    label. Patching that template would crash OWL with an XPath no-match error.
+-->
+<t t-name="account_accountant.BankRecRecordNotebookManualOperations"
+   t-inherit="account_accountant.BankRecRecordNotebookManualOperations"
+   t-inherit-mode="extension">
+
+    <xpath expr="//label[normalize-space(text())='Partner']" position="replace">
+        <label class="o_form_label" t-att-class="{'o_form_label_readonly': readonly}">
+            Customer / Vendor
+        </label>
+    </xpath>
+
+</t>
+
+</templates>

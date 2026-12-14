@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Report Action for Company A -->
+    <record id="action_report_custom_invoice" model="ir.actions.report">
+        <field name="name">Custom Invoice (Company A)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_invoice_report.report_invoice_preprinted_a</field>
+        <field name="print_report_name">'Custom Invoice A - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_move" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- Report Action for Company B -->
+    <record id="action_report_custom_invoice_b" model="ir.actions.report">
+        <field name="name">Custom Invoice (Company B)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_invoice_report.report_invoice_preprinted_b</field>
+        <field name="print_report_name">'Custom Invoice B - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_move" />
+        <field name="binding_type">report</field>
+    </record>
+
+    <!-- NEW: Report Action for Company C -->
+    <record id="action_report_custom_invoice_c" model="ir.actions.report">
+        <field name="name">Custom Invoice (Company C)</field>
+        <field name="model">account.move</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">custom_invoice_report.report_invoice_preprinted_c</field>
+        <field name="print_report_name">'Custom Invoice C - %s' % (object.name)</field>
+        <field name="binding_model_id" ref="account.model_account_move" />
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

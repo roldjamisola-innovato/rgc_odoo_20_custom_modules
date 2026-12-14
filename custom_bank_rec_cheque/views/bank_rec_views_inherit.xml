@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <!--
+        RGC Custom – Bank Rec Cheque Matching
+        ======================================
+        1. Injects the Cheque Number field into the Register Payment wizard.
+        2. Renames the "Memo" placeholder/label on payment_ref to "Reference"
+           across all bank-reconciliation views.
+    -->
+
+    <!-- ==================================================================
+         Task 1 – Payment Register wizard: add Cheque Number field
+         ==================================================================
+         The field is placed directly after the native "Memo" (communication)
+         field inside group2 of the Pay popup.  The field is only shown when
+         the wizard is editable (can_edit_wizard) following the same
+         visibility rule as the communication field above it.
+    ================================================================== -->
+    <record id="view_payment_register_cheque_number" model="ir.ui.view">
+        <field name="name">account.payment.register.form.cheque.number</field>
+        <field name="model">account.payment.register</field>
+        <field name="inherit_id" ref="account.view_account_payment_register_form"/>
+        <field name="arch" type="xml">
+            <!-- Rename native Memo field to Reference -->
+            <xpath expr="//field[@name='communication']" position="attributes">
+                <attribute name="string">Reference</attribute>
+            </xpath>
+            <xpath expr="//field[@name='communication']" position="after">
+                <!--
+                    rgc_is_cheque is a computed Boolean — injected invisible so
+                    the client-side domain engine can evaluate it in 'invisible'
+                    expressions on the fields below.
+                -->
+                <field name="rgc_is_cheque" invisible="1"/>
+                <field name="rgc_cheque_number"
+                       string="Cheque Number"
+                       placeholder="e.g. 001234"
+                       invisible="not rgc_is_cheque"/>
+                <field name="rgc_cheque_date"
+                       string="Cheque Date"
+                       invisible="not rgc_is_cheque"/>
+                <!--
+                    Dynamic label for rgc_cheque_voucher:
+                    Odoo 18 view arch does not support variable 'string' attributes.
+                    The standard pattern is two mutually exclusive <label> elements
+                    (duplicate <field> nodes are forbidden; duplicate <label> nodes
+                    are permitted and used throughout Odoo core).
+                    Only one label is ever visible at a time based on payment_type.
+
+                    Fields are shown regardless of can_edit_wizard: when multiple
+                    vendors/customers are selected, Odoo creates one payment per
+                    partner via _create_payment_vals_from_batch (not the single-payment
+                    _create_payment_vals_from_wizard path), and both are overridden below
+                    so one cheque entered here is stamped onto every resulting payment.
+                -->
+                <label for="rgc_cheque_voucher" string="Cheque Voucher"
+                       invisible="not rgc_is_cheque or payment_type != 'outbound'"/>
+                <label for="rgc_cheque_voucher" string="CR NO."
+                       invisible="payment_type != 'inbound'"/>
+                <field name="rgc_cheque_voucher" nolabel="1"
+                       placeholder="e.g. 12345"
+                       invisible="payment_type != 'inbound' and not rgc_is_cheque"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================================================================
+         Task 2 – account.payment form view: show Cheque Number field
+         ==================================================================
+         Injects rgc_cheque_number directly after the "Memo" field in the
+         permanent payment record form so treasury staff can view and edit
+         the cheque number after the payment has been created.
+    ================================================================== -->
+    <record id="view_account_payment_cheque_number" model="ir.ui.view">
+        <field name="name">account.payment.form.cheque.number</field>
+        <field name="model">account.payment</field>
+        <field name="inherit_id" ref="account.view_account_payment_form"/>
+        <field name="arch" type="xml">
+            <!-- Rename native Memo field to Reference -->
+            <xpath expr="//field[@name='memo']" position="attributes">
+                <attribute name="string">Reference</attribute>
+            </xpath>
+            <!-- Hide native check_number — superseded by our validated rgc_cheque_number -->
+            <xpath expr="//field[@name='check_number']" position="attributes">
+                <attribute name="invisible">1</attribute>
+            </xpath>
+            <xpath expr="//field[@name='memo']" position="after">
+                <!--
+                    rgc_is_cheque is a computed Boolean — injected invisible so
+                    the client-side domain engine can evaluate it in 'invisible'
+                    expressions on the fields below.
+                -->
+                <field name="rgc_is_cheque" invisible="1"/>
+                <field name="rgc_cheque_number"
+                       string="Cheque Number"
+                       placeholder="e.g. 001234"
+                       invisible="not rgc_is_cheque"/>
+                <field name="rgc_cheque_date"
+                       string="Cheque Date"
+                       invisible="not rgc_is_cheque"/>
+                <!--
+                    Dynamic label for rgc_cheque_voucher:
+                    Odoo 18 view arch does not support variable 'string' attributes.
+                    The standard pattern is two mutually exclusive <label> elements
+                    (duplicate <field> nodes are forbidden; duplicate <label> nodes
+                    are permitted and used throughout Odoo core).
+                    Only one label is ever visible at a time based on payment_type.
+                -->
+                <label for="rgc_cheque_voucher" string="Cheque Voucher"
+                       invisible="not rgc_is_cheque or payment_type != 'outbound'"/>
+                <label for="rgc_cheque_voucher" string="CR NO."
+                       invisible="payment_type != 'inbound'"/>
+                <field name="rgc_cheque_voucher" nolabel="1"
+                       placeholder="e.g. 12345"
+                       invisible="payment_type != 'inbound' and not rgc_is_cheque"/>
+            </xpath>
+        </field>
+    </record>
+    <!--
+        RGC Custom – Bank Rec Cheque Filter
+        =====================================
+        Renames the "Memo" label / placeholder on the payment_ref field across
+        all bank-reconciliation views to "Reference", matching treasury workflow
+        terminology and preventing confusion with the unrelated narration/Notes
+        field.
+
+        Views touched:
+          1. List view  – view_bank_statement_line_tree_bank_rec_widget
+          2. Full form  – view_bank_statement_line_form_bank_rec_widget
+          3. Quick-create form – view_bank_statement_line_quick_create_form_bank_rec_widget
+    -->
+
+    <!-- ==================================================================
+         Task 3 – Memo → Reference rename across bank-rec views
+         ==================================================================
+         The native field ``payment_ref`` on ``account.bank.statement.line``
+         has model-level string='Label'.  In the bank-rec UI it appears as
+         the "Memo" placeholder.  We rename it to "Reference" to distinguish
+         it from the dedicated Cheque Number field.
+    ================================================================== -->
+
+    <!-- 1. List view -->
+    <record id="view_stmt_line_tree_payment_ref_label" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.tree.payment_ref.label</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id"
+               ref="account_accountant.view_bank_statement_line_tree_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <!--
+                payment_ref in the list view carries no explicit string= so
+                the column header defaults to "Label" (from the model field
+                definition).  We override it to "Reference" and remove the
+                core required="1" constraint so the field is optional.
+            -->
+            <xpath expr="//field[@name='payment_ref']" position="attributes">
+                <attribute name="string">Reference</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- 2. Full statement-line form – rename payment_ref label → Reference -->
+    <record id="view_stmt_line_form_payment_ref_label" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.form.payment_ref.label</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id"
+               ref="account_accountant.view_bank_statement_line_form_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_ref']" position="attributes">
+                <attribute name="string">Reference</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_ref']" position="after">
+                <field name="rgc_cheque_number"
+                       string="Cheque Number"
+                       placeholder="e.g. 001234"
+                       readonly="is_reconciled and amount != 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ===================================================================
+         3. Quick-create form – rename placeholder "Memo" → "Reference"
+         =================================================================== -->
+    <record id="view_stmt_line_quick_create_payment_ref_label" model="ir.ui.view">
+        <field name="name">account.bank.statement.line.quick.create.payment_ref.label</field>
+        <field name="model">account.bank.statement.line</field>
+        <field name="inherit_id"
+               ref="account_accountant.view_bank_statement_line_quick_create_form_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='payment_ref']" position="attributes">
+                <attribute name="placeholder">Reference</attribute>
+                <attribute name="string">Reference</attribute>
+                <attribute name="required">0</attribute>
+            </xpath>
+            <xpath expr="//field[@name='payment_ref']" position="after">
+                <field name="rgc_cheque_number"
+                       nolabel="1"
+                       placeholder="Cheque Number"
+                       readonly="is_reconciled and amount != 0"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================================================================
+         Task 4 – AML list in "Match Existing Entries": add Cheque Number
+         ==================================================================
+         The embedded AML list inside the bank-rec widget shows outstanding
+         items.  We add rgc_cheque_number (a related field on account.move.line
+         pointing to payment_id.rgc_cheque_number) as an optional column after
+         the native "Ref" column so treasury can see which items carry a cheque.
+    ================================================================== -->
+    <record id="view_aml_list_bank_rec_cheque_number" model="ir.ui.view">
+        <field name="name">account.move.line.list.bank_rec_widget.cheque_number</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id"
+               ref="account_accountant.view_account_move_line_list_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='ref']" position="after">
+                <field name="rgc_cheque_number"
+                       string="Cheque #"
+                       optional="show"
+                       readonly="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- ==================================================================
+         Task 5 – AML search in bank-rec widget: add Cheque Number filter
+         ==================================================================
+         Adds rgc_cheque_number as a search field in the AML search view
+         used inside the bank-rec widget so treasury can type a cheque number
+         directly in the search bar as an alternative to the filter bar.
+    ================================================================== -->
+    <record id="view_aml_search_bank_rec_cheque_number" model="ir.ui.view">
+        <field name="name">account.move.line.search.bank_rec_widget.cheque_number</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id"
+               ref="account_accountant.view_account_move_line_search_bank_rec_widget"/>
+        <field name="arch" type="xml">
+            <xpath expr="//separator[@name='inject_after']" position="before">
+                <field name="rgc_cheque_number" string="Cheque Number"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>

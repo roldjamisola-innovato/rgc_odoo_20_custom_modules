@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_sale_order_form_inherit_packaging_uom" model="ir.ui.view">
+        <field name="name">sale.order.form.packaging.uom</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='order_line']//list//field[@name='product_uom_id']" position="attributes">
+                <attribute name="string">UoM</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

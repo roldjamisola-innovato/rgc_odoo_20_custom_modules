@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- *** THIS IS THE FIX: The <t t-name... tag was replaced with the correct <template id... tag
+    *** -->
+    <template id="report_invoice_preprinted_a">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-set="lang" t-value="o.partner_id.lang" />
+                <t t-call="custom_invoice_report.report_invoice_document_preprinted_a" t-lang="lang" />
+            </t>
+        </t>
+    </template>
+
+    <template id="report_invoice_document_preprinted_a">
+        <t t-call="web.basic_layout">
+            <div class="page">
+                <style>
+                    .page {
+                    font-size: 15px;
+                    font-family: 'Helvetica';
+                    }
+                    .field-box {
+                    position: absolute;
+                    }
+                    .customer_name { top: 125px; left: 120px; }
+                    .customer_address { top: 150px; left: 120px; width: 410px; }
+                    .customer_business_style { top: 175px; left: 130px; }
+                    .customer_tin { top: 190px; left: 500px; }
+
+                    .invoice_date { top: 125px; left: 750px; }
+                    .payment_terms { top: 155px; left: 750px; }
+                    .po_number { top: 175px; left: 580px; }
+
+                    .invoice_lines_container {
+                    position: absolute;
+                    top: 268px;
+                    left: 50px;
+                    width: 90%;
+                    }
+                    .invoice_lines_table {
+                    width: 100%;
+                    }
+                    .invoice_lines_table td {
+                    padding: 2px 5px;
+                    vertical-align: top;
+                    }
+                    .col_qty { width: 5%; }
+                    .col_unit { width: 10%; }
+                    .col_particulars { width: 50%; }
+                    .col_unit_price { width: 15%; text-align: right; }
+                    .col_amount { width: 15%; text-align: right; }
+
+                    .vatable_sales { position: absolute; top: 800px; left: 780px; text-align: right;
+                    }
+                    .vat_exempt { position: absolute; top: 830px; left: 780px; text-align: right; }
+                    .vat_zero_rated { position: absolute; top:860px; left: 780px; text-align: right;
+                    }
+                    .total_sales { position: absolute; top: 890px; left: 780px; text-align: right; }
+                    .vat_12 { position: absolute; top: 925px; left: 780px; text-align: right; }
+                    .total_payable { position: absolute; top: 960px; left: 780px; font-weight: bold;
+                    text-align: right; }
+                </style>
+
+                <!-- Header Fields -->
+                <div class="field-box customer_name">
+                    <span t-field="o.partner_id.name" />
+                </div>
+                <div class="field-box customer_address">
+                    <span t-field="o.partner_id.street" />
+                </div>
+                <div class="field-box customer_business_style">
+                    <span t-if="o.x_customer_business_style" t-field="o.x_customer_business_style" />
+                </div>
+                <div class="field-box customer_tin">
+                    <span t-field="o.partner_id.vat" />
+                </div>
+                <div class="field-box invoice_date">
+                    <span t-field="o.invoice_date" t-options='{"widget": "date"}' />
+                </div>
+                <div class="field-box payment_terms">
+                    <span t-field="o.invoice_payment_term_id.name" />
+                </div>
+                <div class="field-box po_number">
+                    <span t-field="o.ref" />
+                </div>
+
+                <!-- Invoice Lines -->
+                <div class="invoice_lines_container">
+                    <table class="invoice_lines_table table-borderless">
+                        <tbody>
+                            <t t-set="lines"
+                                t-value="o.invoice_line_ids.sorted(key=lambda l: (-l.sequence, l.date, l.move_name, -l.id), reverse=True)" />
+                            <t t-foreach="lines" t-as="line">
+                                <tr
+                                    t-att-class="'fw-bold' if line.display_type == 'line_section' else 'fst-italic' if line.display_type == 'line_note' else ''">
+                                    <t t-if="line.display_type == 'product'">
+                                        <td class="col_qty">
+                                            <span t-field="line.quantity" />
+                                        </td>
+                                        <td class="col_unit text-end">
+                                            <span t-field="line.product_uom_id.name" />
+                                        </td>
+                                        <td class="col_particulars text-center">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}" />
+                                        </td>
+                                        <td class="col_unit_price">
+                                            <span t-field="line.price_unit"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                                        </td>
+                                        <td class="col_amount">
+                                            <span t-field="line.price_subtotal"
+                                                t-options='{"widget": "monetary", "display_currency": o.currency_id}' />
+                                        </td>
+                                    </t>
+                                    <t t-if="line.display_type == 'line_section'">
+                                        <td colspan="99" class="col_particulars">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}" />
+                                        </td>
+                                    </t>
+                                    <t t-if="line.display_type == 'line_note'">
+                                        <td colspan="99" class="col_particulars">
+                                            <span t-field="line.name" t-options="{'widget': 'text'}" />
+                                        </td>
+                                    </t>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Totals -->
+                <div class="field-box vatable_sales">
+                    <span t-esc="'{0:,.2f}'.format(o.amount_untaxed)" />
+                </div>
+                <div class="field-box vat_exempt">
+                    <span>.</span>
+                </div>
+                <div class="field-box vat_zero_rated">
+                    <span>.</span>
+                </div>
+                <div class="field-box total_sales">
+                    <span t-esc="'{0:,.2f}'.format(o.amount_untaxed)" />
+                </div>
+                <div class="field-box vat_12">
+                    <span t-esc="'{0:,.2f}'.format(o.amount_tax)" />
+                </div>
+                <div class="field-box total_payable">
+                    <span t-esc="'{0:,.2f}'.format(o.amount_total)" />
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

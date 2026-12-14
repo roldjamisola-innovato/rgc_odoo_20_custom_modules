@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_order_product_search_inherit_x_studio_tags" model="ir.ui.view">
+        <field name="name">sale.report.search.inherit.x.studio.tags</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="x_studio_tag_ids" string="Sales Person"/>
+            </xpath>
+            <xpath expr="//search/group[@expand='0']" position="inside">
+                <filter name="group_by_x_studio_tags"
+                        string="Sales Person"
+                        context="{'group_by': 'x_studio_tags'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_order_product_tree_inherit_x_studio_tags" model="ir.ui.view">
+        <field name="name">sale.report.tree.inherit.x.studio.tags</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_studio_tag_ids" widget="many2many_tags" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- Action that opens the Customer Ledger report -->
+    <record id="action_customer_ledger_report" model="ir.actions.client">
+        <field name="name">Customer Ledger</field>
+        <field name="tag">account_report</field>
+        <field name="path">customer-ledger</field>
+        <field name="context" eval="{'report_id': ref('custom_customer_vendor_ledger.customer_ledger_report')}"/>
+    </record>
+
+    <!-- Action that opens the Vendor Ledger report -->
+    <record id="action_vendor_ledger_report" model="ir.actions.client">
+        <field name="name">Vendor Ledger</field>
+        <field name="tag">account_report</field>
+        <field name="path">vendor-ledger</field>
+        <field name="context" eval="{'report_id': ref('custom_customer_vendor_ledger.vendor_ledger_report')}"/>
+    </record>
+
+</odoo>

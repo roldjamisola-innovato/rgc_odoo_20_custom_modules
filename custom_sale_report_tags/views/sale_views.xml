@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="sale_order_form_inherit_x_salesperson_char" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.x.salesperson.char</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_salesperson_char" invisible="1"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_report_search_inherit_x_salesperson_char" model="ir.ui.view">
+        <field name="name">sale.report.search.inherit.x.salesperson.char</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.view_order_product_search"/>
+        <field name="arch" type="xml">
+            <xpath expr="//search" position="inside">
+                <field name="x_salesperson_char" string="Sales Person" filter_domain="[('x_salesperson_char', 'ilike', self)]"/>
+            </xpath>
+            <xpath expr="//search/group[@expand='0']" position="inside">
+                <filter name="group_by_x_salesperson_char"
+                        string="Sales Person"
+                        context="{'group_by': 'x_salesperson_char'}"/>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="sale_report_tree_inherit_x_salesperson_char" model="ir.ui.view">
+        <field name="name">sale.report.tree.inherit.x.salesperson.char</field>
+        <field name="model">sale.report</field>
+        <field name="inherit_id" ref="sale.sale_report_view_tree"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='user_id']" position="after">
+                <field name="x_salesperson_char" optional="show"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

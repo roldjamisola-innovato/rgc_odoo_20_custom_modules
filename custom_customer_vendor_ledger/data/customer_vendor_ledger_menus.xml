@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         Hide the original "Partner Ledger" menu so only the custom
+         Customer/Vendor Ledger entries remain visible.
+    ───────────────────────────────────────────────────────────────────── -->
+    <record id="account_reports.menu_action_account_report_partner_ledger"
+            model="ir.ui.menu">
+        <field name="active" eval="False"/>
+    </record>
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         Add "Customer Ledger" under the same parent as the old menu.
+         sequence 1 → appears first in the Partners Reports group.
+    ───────────────────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_action_customer_ledger_report"
+        name="Customer Ledger"
+        action="action_customer_ledger_report"
+        parent="account.account_reports_partners_reports_menu"
+        groups="account.group_account_readonly"
+        sequence="1"
+    />
+
+    <!-- ─────────────────────────────────────────────────────────────────
+         Add "Vendor Ledger" right below Customer Ledger.
+    ───────────────────────────────────────────────────────────────────── -->
+    <menuitem
+        id="menu_action_vendor_ledger_report"
+        name="Vendor Ledger"
+        action="action_vendor_ledger_report"
+        parent="account.account_reports_partners_reports_menu"
+        groups="account.group_account_readonly"
+        sequence="2"
+    />
+
+</odoo>

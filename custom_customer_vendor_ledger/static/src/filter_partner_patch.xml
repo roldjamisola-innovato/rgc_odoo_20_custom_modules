@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<templates>
+
+<!--
+    ═══════════════════════════════════════════════════════════════════════════
+    1. AccountReportFilterPartner
+       ‣ Button label: "Customers" / "Vendors" / "Customer/Vendor"
+       ‣ Partner picker domain scoped to customer_rank / supplier_rank
+       ‣ XPath targets the specific icon node and dropdown-item — not the
+         whole button — to avoid accidentally breaking other btn-secondary
+         elements that may share the same template space.
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+<t t-name="account_reports.AccountReportFilterPartner"
+   t-inherit="account_reports.AccountReportFilterPartner"
+   t-inherit-mode="extension">
+
+    <!--
+        Replace the entire trigger <button> with a context-aware label.
+        This template has exactly one button so the xpath is unambiguous.
+    -->
+    <xpath expr="//button[hasclass('btn-secondary')]" position="replace">
+        <button class="btn btn-secondary">
+            <i class="fa fa-folder-open me-1"/>
+            <t t-if="controller.options.rgc_context === 'customer'">Customers</t>
+            <t t-elif="controller.options.rgc_context === 'vendor'">Vendors</t>
+            <t t-else="">Customer/Vendor</t>
+        </button>
+    </xpath>
+
+    <!-- Scope the partner picker domain to the active ledger context -->
+    <xpath expr="//div[hasclass('dropdown-item')][1]" position="replace">
+        <t t-if="controller.options.rgc_context === 'customer'">
+            <div class="dropdown-item d-flex flex-column gap-1">
+                <label class="fw-bold small mb-0">Customers</label>
+                <MultiRecordSelector
+                    t-props="getMultiRecordSelectorProps('res.partner', 'partner_ids')"
+                    domain="[['customer_rank', '>', 0], '|', ['parent_id', '=', false], ['is_company', '=', true]]"
+                />
+            </div>
+        </t>
+        <t t-elif="controller.options.rgc_context === 'vendor'">
+            <div class="dropdown-item d-flex flex-column gap-1">
+                <label class="fw-bold small mb-0">Vendors</label>
+                <MultiRecordSelector
+                    t-props="getMultiRecordSelectorProps('res.partner', 'partner_ids')"
+                    domain="[['supplier_rank', '>', 0], '|', ['parent_id', '=', false], ['is_company', '=', true]]"
+                />
+            </div>
+        </t>
+        <t t-else="">
+            <div class="dropdown-item d-flex flex-column gap-1">
+                <label class="fw-bold small mb-0">Customer/Vendor</label>
+                <MultiRecordSelector
+                    t-props="getMultiRecordSelectorProps('res.partner', 'partner_ids')"
+                    domain="['|', ['parent_id', '=', false], ['is_company', '=', true]]"
+                />
+            </div>
+        </t>
+    </xpath>
+
+</t>
+
+<!--
+    ═══════════════════════════════════════════════════════════════════════════
+    2. AccountReportFilterAccountType
+       ‣ Rename "Trade Partners" → "Customer/Vendor" in the button label.
+       ‣ XPath targets the specific <t t-out="selectedAccountType"> text node
+         (the only such node in this template), leaving the icon untouched.
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+<t t-name="account_reports.AccountReportFilterAccountType"
+   t-inherit="account_reports.AccountReportFilterAccountType"
+   t-inherit-mode="extension">
+
+    <xpath expr="//t[@t-out='selectedAccountType']" position="replace">
+        <t t-out="selectedAccountType === 'Trade Partners' ? 'Customer/Vendor' : selectedAccountType"/>
+    </xpath>
+
+</t>
+
+<!--
+    ═══════════════════════════════════════════════════════════════════════════
+    3. PartnerLedgerLineName
+       ‣ Rename "Partner" row action button → "Customer/Vendor".
+       ‣ XPath targets the first btn_action button specifically.
+    ═══════════════════════════════════════════════════════════════════════════
+-->
+<t t-name="account_reports.PartnerLedgerLineName"
+   t-inherit="account_reports.PartnerLedgerLineName"
+   t-inherit-mode="extension">
+
+    <xpath expr="//button[hasclass('btn_action')][1]" position="replace">
+        <button
+            class="btn btn_action"
+            t-on-click="(ev) => controller.reportAction(ev, 'action_open_partner', { id: props.line.id })"
+        >
+            Customer/Vendor
+        </button>
+    </xpath>
+
+</t>
+
+</templates>
